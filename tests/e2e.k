@@ -10,5 +10,6 @@ fn main() {
     assert(text_indent::indent_diagnostic(text_indent::count_indent("", 257, lines)) == "invalid tab width");
     var b: text_indent::Line[>..] = []; assert(text_indent::count_indent(s, 4, b) == -1 && b.len == 4 && b[1].content == lines[1].content);
     assert(text_indent::count_indent("", 4, b) == -1 && b[4].columns == 0 && b[4].end == 0);
+    var l4: text_indent::Line[>..] = []; assert(text_indent::count_indent("  😀\n", 4, l4) == -1 && l4[0].columns == 2);
     print("E2E OK");
 }
